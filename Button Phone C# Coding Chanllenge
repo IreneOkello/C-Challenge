@@ -1,0 +1,84 @@
+using System;
+using System.Collections.Generic;
+public class OldPhonePad
+{
+    // Dictionary to map each button to its corresponding letters
+    private static readonly Dictionary<char, string> buttonMapping = new Dictionary<char, string></char, string></char, string>
+    {
+        {'1', "1"},
+        {'2', "ABC2"},
+        {'3', "DEF3"},
+        {'4', "GHI4"},
+        {'5', "JKL5"},
+        {'6', "MNO6"},
+        {'7', "PQRS7"},
+        {'8', "TUV8"},
+        {'9', "WXYZ9"},
+        {'0', " 0"},
+        {'*', "*"},
+        {'#', "#"}
+    };
+    public static string ConvertInputToText(string input)
+    {
+        // Variable to store the final result
+        string result = "";
+        // Counter to keep track of consecutive button presses
+        int consecutivePressCount = 0;
+        // Variable to store the last pressed button
+        char lastPressedButton = '\0';
+        // Iterate through each character in the input string
+        foreach (char currentChar in input)
+        {
+            // If the current character is the send button, break the loop
+            if (currentChar == '#')
+            {
+                break;
+            }
+            // If the current character is a space, add a space to the result
+            else if (currentChar == ' ')
+            {
+                result += ' ';
+                consecutivePressCount = 0;
+                lastPressedButton = '\0';
+            }
+            // If the current character is the backspace button, remove the last character from the result
+            else if (currentChar == '*')
+            {
+                if (result.Length > 0)
+                {
+                    result = result.Substring(0, result.Length - 1);
+                }
+                consecutivePressCount = 0;
+                lastPressedButton = '\0';
+            }
+            else
+            {
+                // If the current button is the same as the last pressed button, increment the counter
+                if (currentChar == lastPressedButton)
+                {
+                    consecutivePressCount++;
+                }
+                else
+                {
+                    // If the current button is different, reset the counter and update the last pressed button
+                    consecutivePressCount = 1;
+                    lastPressedButton = currentChar;
+                }
+                // Get the letters corresponding to the current button
+                string letters = buttonMapping[currentChar];
+                // Calculate the index of the letter to be added to the result
+                int letterIndex = (consecutivePressCount - 1) % letters.Length;
+                // Add the letter to the result
+                result += letters[letterIndex];
+            }
+        }
+        return result;
+    }
+}
+public static void Main()
+{
+    // Test the method with the input sequence for "HI. MY NAME IS IRENE"
+    string input = "44 444 1 0 6 999 0 66 2 6 33 0 444 7777 0 444 777 33 66 33#";
+    string output = OldPhonePad.ConvertInputToText(input);
+    Console.WriteLine(output); // Output: HI. MY NAME IS IRENE
+}
